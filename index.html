@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>信息收集</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="header">
+        <div class="title">信息收集</div>
+        <div class="subtitle">登录后填写群昵称与是否新学员</div>
+      </header>
+
+      <section class="card" id="loginCard">
+        <h2>登录</h2>
+        <form id="loginForm">
+          <label class="field">
+            <span>账号</span>
+            <input id="account" placeholder="AI02_202408_xxxxxxx" autocomplete="username" required />
+          </label>
+          <label class="field">
+            <span>密码</span>
+            <input id="password" type="password" autocomplete="current-password" required />
+          </label>
+          <button class="btn" type="submit">登录</button>
+        </form>
+        <div class="hint" id="loginHint"></div>
+      </section>
+
+      <section class="card hidden" id="formCard">
+        <div class="row">
+          <h2>填写信息</h2>
+          <button class="btn btn-ghost" id="logoutBtn" type="button">退出</button>
+        </div>
+
+        <div class="meta" id="meMeta"></div>
+
+        <form id="infoForm">
+          <label class="field">
+            <span>群昵称</span>
+            <input id="groupNickname" maxlength="64" required />
+          </label>
+          <label class="field checkbox">
+            <input id="isNew" type="checkbox" />
+            <span>我是新学员</span>
+          </label>
+          <button class="btn" type="submit">提交/更新</button>
+        </form>
+        <div class="hint" id="formHint"></div>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
+
